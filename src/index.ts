@@ -677,6 +677,9 @@ export interface SignalRunHostServices<ReentryName extends string = string> {
     /** Logical Process Table access scoped to this execution. */
     table: TableRunHostServices;
 
+    /** Present on hosted action runtimes. Emissions require a declared event on the published workflow. */
+    feedback?: WorkflowFeedbackHost;
+
     /** Pause after this invocation. A matching event or the original deadline
      * resumes the declared method in the same execution; checks never advance it.
      * Requires a current organization deployment binding. */
@@ -982,6 +985,27 @@ export type UppercaseHTTPMethod =
 
 export type HTTPAuthenticationType = "none" | "simple" | "platform" | "external";
 
+export interface WorkflowFeedbackEmission {
+    name: string;
+    emissionKey: string;
+    message: string;
+    progress?: { completed: number; total?: number; unit?: string };
+    data?: JSONValue;
+}
+
+export type WorkflowFeedbackReceipt = { eventId: string; payloadDigest: string; cursor: string };
+export type WorkflowFeedbackPreview = {
+    status: 'preview';
+    route: 'editor';
+    kind: 'progress' | 'update' | 'attention';
+    emission: WorkflowFeedbackEmission;
+};
+
+/** Ordinary published actions receive a recording receipt. The Emit Event editor observer returns a preview instead. */
+export interface WorkflowFeedbackHost<Result extends WorkflowFeedbackReceipt | WorkflowFeedbackPreview = WorkflowFeedbackReceipt> {
+    emit(emission: WorkflowFeedbackEmission): Promise<Result>;
+}
+
 export type JSONValue =
     | string
     | number
@@ -1254,6 +1278,19 @@ export type WorkflowEventWaitOptions<ReentryName extends string = string> = {
     /** A declared method returning pending, or ready with a matching event. */
     check?: { method: ReentryName; intervalSeconds: number };
 };
+/** Payload delivered to the declared re-entry method when the agent answers. */
+export type WorkflowAgentDecision = { type: 'agent.decision'; choice: string };
+
+/** Ask the agent following the approved workflow to select one branch. */
+export type WorkflowAgentQuestion = {
+    event: string;
+    question: string;
+    choices: string[];
+    deadlineSeconds: number;
+};
+
+export type WorkflowAgentQuestionPreview = WorkflowAgentQuestion & { status: 'preview'; route: 'editor' };
+
 export type WorkflowEventWaitHandle = { jti: string; deadlineAt: number };
 
 export type WorkflowContinuationHandle = {
@@ -1292,10 +1329,16 @@ export interface ProcessFunctions<ReentryName extends string = string> {
     /** Logical Process Table access scoped to this execution. */
     table: TableRunHostServices;
 
+    /** Present on hosted action runtimes. Emissions require a declared event on the published workflow. */
+    feedback?: WorkflowFeedbackHost;
+
     /** Pause after this invocation. A matching event or the original deadline
      * resumes the declared method in the same execution; checks never advance it.
      * Requires a current organization deployment binding. */
     waitForEvent(namedMethod: ReentryName, options: WorkflowEventWaitOptions<ReentryName>): Promise<WorkflowEventWaitHandle>;
+    /** Ask the agent following a card-approved workflow to choose a declared branch.
+     * The named re-entry receives a WorkflowAgentDecision or a WorkflowContinuationTimeoutSignal. */
+    askAgent(namedMethod: ReentryName, options: WorkflowAgentQuestion): Promise<WorkflowEventWaitHandle | WorkflowAgentQuestionPreview>;
 
     /** Mint a branded, one-shot callback into a declared `reentry` method. */
     continuation(
@@ -1498,6 +1541,7 @@ type PropTypeFromTypeValue<U, T = unknown> =
     : U extends "string(tsv)" ? string
     : U extends "string(css)" ? string
     : U extends "string(sql)" ? string
+    : U extends "string[]" ? string[]
     : U extends "string(email)" ? string
     : U extends "string(emailList)" ? string[]
     : U extends "string(urlList)" ? string[]
