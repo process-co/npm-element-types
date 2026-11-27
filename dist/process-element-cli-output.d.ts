@@ -1,7 +1,7 @@
 import type { SlotControlRuntimeDefinition } from './slot-control-definition';
 import type { ISlotDefinition } from './slot-definition';
 import type { ActionSurfaceDefinitions } from './action-surface';
-import type { ActionCapabilityClaims } from './action-capability';
+import type { OperationAttestations, ActionCapabilityClaims } from './action-capability';
 import type { ElementSemanticInterfaceDeclaration, SemanticInterfaceTypeId } from './semantic-interface';
 import type { InterfaceRegistryManifest } from './interface-registry-contract';
 import type { IngressFiltersPolicy } from './ingress-filters';
@@ -29,7 +29,7 @@ export type ProcessElementPropCliWire = {
  * One action row from **`loadElementPointers`** for a Process element (not Pipedream shape).
  * This is what sits in **`IProcessDefinitionUIInfo.actions[]`** after the process loader runs.
  */
-export type ProcessElementActionCliWire = {
+export type ProcessElementActionCliWire = OperationAttestations & {
     credentialSlots?: import('./credential-runtime-slots').ElementCredentialSlots;
     type: 'action';
     key: string;
@@ -57,7 +57,7 @@ export type ProcessElementActionCliWire = {
 /**
  * One signal row from **`loadElementPointers`** for a Process element.
  */
-export type ProcessElementSignalCliWire = {
+export type ProcessElementSignalCliWire = OperationAttestations & {
     type: 'signal';
     key: string;
     name: string;

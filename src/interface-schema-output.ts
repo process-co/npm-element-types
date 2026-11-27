@@ -70,5 +70,22 @@ export function projectInterfaceSchemaOutput(
     ? configuration[rootWhen.property] : declared.find(prop => prop?.key === rootWhen.property)?.default);
   if (!path.length || rootWhen && selected === rootWhen.equals) return schema;
   const prefix = `#${path.map(key => `/properties/${key.replace(/~/g, '~0').replace(/\//g, '~1')}`).join('')}`;
-  return placeSchema(nativeSchema, path, rebaseReferences(schema, prefix) as Record<string, unknown>);
+  // HTTP sources can have an untyped emitted value (e.g. a dynamic $emit).
+  // For a binding on the request body, retain the transport fields even when
+  // the build has no structural output declaration. Explicit outputs win.
+  const hasHttpBodyBinding = path.length === 1 && path[0] === 'body'
+    && declared.some(prop => prop?.type === '$.interface.http');
+  const hasDeclaredShape = Object.keys(record(nativeSchema.properties) ?? {}).length > 0
+    || ['$ref', 'oneOf', 'anyOf', 'allOf'].some(key => key in nativeSchema);
+  let envelope = nativeSchema;
+  if (hasHttpBodyBinding && !hasDeclaredShape) {
+    const text = { type: 'string' };
+    const stringMap = { type: 'object', additionalProperties: text };
+    envelope = {
+      ...nativeSchema,
+      properties: { method: text, path: text, query: stringMap, hostname: text, headers: stringMap, bodyRaw: text },
+      required: ['method', 'path', 'query', 'hostname', 'headers', ...(Array.isArray(nativeSchema.required) ? nativeSchema.required : [])],
+    };
+  }
+  return placeSchema(envelope, path, rebaseReferences(schema, prefix) as Record<string, unknown>);
 }

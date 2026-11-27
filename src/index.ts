@@ -1,10 +1,11 @@
+import type { OperationAttestations } from './action-capability';
 /// <reference types="node" />
 import type { z } from 'zod';
 export type { SignalSimulationDeclaration, SignalSimulationUiProps, SignalSimulationValue } from './signal-simulation';
 import './schema-documentation';
 
 // Element types
-export type ElementString = { type: "string"; label?: string; description?: string };
+export type ElementString = { type: "string"; sensitive?: boolean; label?: string; description?: string };
 export type ElementObject = { type: "object"; label?: string; description?: string };
 export type ElementNumber = { type: "number"; label?: string; description?: string };
 export type ElementInteger = { type: "integer"; label?: string; description?: string };
@@ -1462,6 +1463,8 @@ type PropOptionsValue<T> =
     : never;
 
 type BasePropDefinition = {
+    /** Mask literal input and offer managed secret creation in the workflow editor. */
+    sensitive?: boolean;
     label?: string;
     description?: string;
     options?:
@@ -1783,7 +1786,7 @@ export interface Action<P extends Record<string, any> = Record<string, any>> ext
     interfaceSubscriptions?: ActionInterfaceSubscriptionsDefinition<Action<P>>;
 }
 
-export interface Signal<P extends Record<string, any> = Record<string, any>> {
+export interface Signal<P extends Record<string, any> = Record<string, any>> extends OperationAttestations {
     type: "signal";
     app: string;
     props: P;
@@ -1993,7 +1996,7 @@ export type ActionMethodsLegacyTopLevelRun = {
 export type ActionMethods = ActionMethodsRun | ActionMethodsLegacyTopLevelRun;
 
 /** Structural requirements for an action module (tooling; prefer {@link defineAction}). */
-export type ActionDefinitionShape<T> = {
+export type ActionDefinitionShape<T> = OperationAttestations & {
     methods: Record<string, unknown> & {
         run: (this: DeriveActionInstance<T>, params: ActionRunOptions) => Promise<unknown>;
     };
@@ -2020,7 +2023,7 @@ export type ActionMethodsWithThis<T> = T &
 
 export function defineAction<
     const T extends ActionMethods & { type: 'action' } & ElementSemanticInterfaceMetadata & Record<string, unknown>,
->(action: ActionMethodsWithThis<T> & {
+>(action: ActionMethodsWithThis<T> & OperationAttestations & {
     tableAdaptor?: import('./data-adapter').TableAdapterDefinition;
     surfaces?: import('./action-surface').ActionSurfaceDefinitions;
     capabilityClaims?: import('./action-capability').ActionCapabilityClaims;
@@ -2088,7 +2091,7 @@ export type SignalHooksWithThis<T> = SignalHooksContextualDefinition &
     ThisType<DeriveSignalHookInstance<T>>;
 
 /** Structural requirements for a signal module (used by tooling; prefer {@link defineSignal}). */
-export type SignalDefinitionShape<T> = {
+export type SignalDefinitionShape<T> = OperationAttestations & {
     /**
      * Static edge-ingress declaration authored on the element definition.
      *
@@ -2249,7 +2252,7 @@ export type SignalProducerDeclaration =
     };
 
 /** Optional static metadata accepted on every signal definition. */
-export type SignalStaticMetadata = {
+export type SignalStaticMetadata = OperationAttestations & {
     /**
      * Static edge-ingress filter chain for this signal. The element definition
      * uses `ingress.filters`; save/publish materializes it to the reserved row

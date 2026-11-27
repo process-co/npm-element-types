@@ -330,6 +330,31 @@ To publish to npm, prune/build/sync from the monorepo root — see root **`AGENT
 ISC
 
 
+### Publisher attestations
+
+Declare the guarantees alongside the execution method on a published action or signal.
+The declarations apply to every supported input for that operation.
+
+```ts
+export default defineAction({
+  type: 'action',
+  key: 'mail-read-thread',
+  name: 'Read thread',
+  readOnly: true,
+  // The provider logs reads and may charge for requests.
+  noSideEffects: false,
+  noCost: false,
+  methods: { async run() { /* read the thread */ } },
+});
+```
+
+`readOnly` means the target data stays unchanged. `noSideEffects` covers
+external effects such as generating a third-party audit entry. `noCost` covers
+third-party usage charges to the user. A guarantee must hold across accounts
+and billing tiers for which the method can run. Omit a declaration when its
+guarantee is unknown. A policy can require any combination of guarantees.
+Ordinary execution has no third-party cost restriction.
+
 ### Dynamic options capability declarations
 
 Actions and signals may declare `optionsCapabilityClaims` separately from their

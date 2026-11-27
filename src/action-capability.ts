@@ -37,6 +37,39 @@ export type ActionCapabilityEffect = {
 
 export type ActionCapabilityClaims = readonly ActionCapabilityClaim[];
 
+/** Independent publisher guarantees for one physical operation. */
+export interface OperationAttestations {
+    /** The target data remains unchanged. Provider-side logging can still occur. */
+    readOnly?: boolean;
+    /** The operation causes no externally observable side effects. */
+    noSideEffects?: boolean;
+    /** Invoking this operation cannot incur a third-party usage charge for the user. */
+    noCost?: boolean;
+}
+
+export function parseOperationAttestations(operation: Partial<Record<keyof OperationAttestations, unknown>> | Record<string, unknown>): OperationAttestations {
+    const result: OperationAttestations = {};
+    for (const key of ['readOnly', 'noSideEffects', 'noCost'] as const) {
+        const value = operation[key];
+        if (value === undefined) continue;
+        if (typeof value !== 'boolean') throw new TypeError(`Operation ${key} must be a boolean`);
+        result[key] = value;
+    }
+    return result;
+}
+
+/** Existing explicit observation claims also attest a read. They say nothing about side effects. */
+export function operationIsReadOnly(operation: OperationAttestations, claims: ActionCapabilityClaims): boolean {
+    if (operation.readOnly === false) return false;
+    if (!claims.length) return operation.readOnly === true;
+    return claims.every(claim => {
+        if (claim.effect) return sameEffect(resolveActionCapabilityEffect(claim), observedEffect());
+        if (operation.readOnly !== true) return false;
+        const canonical = WELL_KNOWN_EFFECTS[claim.capability];
+        return canonical === undefined || sameEffect(canonical, observedEffect());
+    });
+}
+
 const VERSIONED_ID = /^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+\/v[1-9][0-9]*$/;
 const SAFE_TOKEN = /^[A-Za-z0-9][A-Za-z0-9._:/-]*$/;
 const SAFE_PATH = /^[A-Za-z0-9][A-Za-z0-9_.-]*$/;

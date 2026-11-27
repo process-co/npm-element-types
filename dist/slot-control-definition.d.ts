@@ -83,13 +83,14 @@ export type SlotControlSurfaceDefinition = {
     config?: Readonly<Record<string, unknown>>;
 };
 /**
- * The container result is assembled from the existing per-slot export mappings
- * and checked against the existing container export schema.
+ * Per-slot mappings produce the container’s named exports. The control element
+ * supplies its native result independently.
  */
 export type SlotControlResultDefinition = {
     source: 'slot-exports';
     merge?: 'deep';
-    target?: 'result';
+    /** Older definitions used 'result' for this projection destination. */
+    target?: 'exports' | 'result';
     includeSettlement?: boolean;
     /**
      * Definition-owned defaults for the shared slot projection editor/runtime.

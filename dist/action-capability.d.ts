@@ -34,6 +34,18 @@ export type ActionCapabilityEffect = {
     settlement: 'immediate' | 'provider-acknowledged' | 'externally-observed';
 };
 export type ActionCapabilityClaims = readonly ActionCapabilityClaim[];
+/** Independent publisher guarantees for one physical operation. */
+export interface OperationAttestations {
+    /** The target data remains unchanged. Provider-side logging can still occur. */
+    readOnly?: boolean;
+    /** The operation causes no externally observable side effects. */
+    noSideEffects?: boolean;
+    /** Invoking this operation cannot incur a third-party usage charge for the user. */
+    noCost?: boolean;
+}
+export declare function parseOperationAttestations(operation: Partial<Record<keyof OperationAttestations, unknown>> | Record<string, unknown>): OperationAttestations;
+/** Existing explicit observation claims also attest a read. They say nothing about side effects. */
+export declare function operationIsReadOnly(operation: OperationAttestations, claims: ActionCapabilityClaims): boolean;
 /**
  * Resolve a claim to explicit effect semantics. Well-known capabilities have
  * canonical semantics that an element cannot weaken; unknown extensions use
