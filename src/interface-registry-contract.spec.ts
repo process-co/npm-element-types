@@ -119,6 +119,41 @@ describe('compiled interface registry contract', () => {
         expect(InterfaceRegistryManifestSchema.parse(manifest())).toEqual(manifest());
     });
 
+    it('accepts the explicit no-output marker only for a void output without JSON Schema', () => {
+        const candidate = manifest();
+        const output = candidate.structuralTypes[0]!;
+        delete (output as { declaration?: unknown }).declaration;
+        Reflect.set(output, 'typescript', { source: 'void' });
+        Reflect.set(output, 'outputMode', 'none');
+        const parsed = InterfaceRegistryManifestSchema.parse(candidate);
+        expect(parsed.structuralTypes[0]).toMatchObject({
+            role: 'output',
+            outputMode: 'none',
+            typescript: { source: 'void' },
+        });
+        expect(parsed.structuralTypes[0]).not.toHaveProperty('jsonSchema');
+    });
+
+    it.each([
+        ['input role', (candidate: ReturnType<typeof manifest>) => {
+            Reflect.set(candidate.structuralTypes[0]!, 'role', 'input');
+        }],
+        ['non-void return', (candidate: ReturnType<typeof manifest>) => {
+            Reflect.set(candidate.structuralTypes[0]!, 'typescript', { source: 'unknown' });
+        }],
+        ['a JSON Schema', (candidate: ReturnType<typeof manifest>) => {
+            Reflect.set(candidate.structuralTypes[0]!, 'jsonSchema', { type: 'null' });
+        }],
+    ])('rejects a no-output marker paired with %s', (_label, mutate) => {
+        const candidate = manifest();
+        const output = candidate.structuralTypes[0]!;
+        delete (output as { declaration?: unknown }).declaration;
+        Reflect.set(output, 'typescript', { source: 'void' });
+        Reflect.set(output, 'outputMode', 'none');
+        mutate(candidate);
+        expect(InterfaceRegistryManifestSchema.safeParse(candidate).success).toBe(false);
+    });
+
     it('rejects an operation edge whose mapping implementation is absent', () => {
         const candidate = manifest();
         candidate.mappings = [];
