@@ -388,6 +388,8 @@ export type SignalHookHostContext = {
         revision: number;
         operationId: string;
         ingressUrl: string;
+        /** Connection selected for this hook invocation, when it has a credential binding. */
+        connectionId?: string;
         /**
          * Secret-free provider subscription state from the previous successful
          * lifecycle operation. Hooks use this to renew or remove the existing
