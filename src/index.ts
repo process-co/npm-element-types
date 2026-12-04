@@ -2207,6 +2207,8 @@ export type SignalProducerDeclaration =
         /** Provider-managed webhook/event subscription with fixed, immediate acknowledgement. */
         kind: 'webEvent';
         provider: string;
+        /** Named mapped inputs that affect the remote registration. Omit to include all. */
+        changeKey?: string[];
         /** Deliver the normalized, redacted captured ingress through the compiled
          * input projection. No run/$emit transformation is replayed on delivery. */
         delivery?: { kind: 'captured-ingress'; version: 1 };
