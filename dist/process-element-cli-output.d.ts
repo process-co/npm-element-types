@@ -58,6 +58,7 @@ export type ProcessElementActionCliWire = OperationAttestations & {
  * One signal row from **`loadElementPointers`** for a Process element.
  */
 export type ProcessElementSignalCliWire = OperationAttestations & {
+    credentialSlots?: import('./credential-runtime-slots').ElementCredentialSlots;
     type: 'signal';
     key: string;
     name: string;

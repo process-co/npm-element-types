@@ -1351,6 +1351,7 @@ export type SignalHooksContextualDefinition = {
 export type SignalHooksWithThis<T> = SignalHooksContextualDefinition & ThisType<DeriveSignalHookInstance<T>>;
 /** Structural requirements for a signal module (used by tooling; prefer {@link defineSignal}). */
 export type SignalDefinitionShape<T> = OperationAttestations & {
+    credentialSlots?: import('./credential-runtime-slots').ElementCredentialSlots;
     /**
      * Static edge-ingress declaration authored on the element definition.
      *
