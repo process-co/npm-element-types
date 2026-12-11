@@ -69,6 +69,13 @@ jobs:
           cat package.json
 
       - name: Publish to npm
-        run: npm publish --access=public --no-git-checks
+        run: |
+          args=(--access=public --no-git-checks)
+          if [[ "$GITHUB_REF_NAME" == v*-stage.* ]]; then
+            [[ "$IS_PRERELEASE" == true ]] || { echo "Mark the Stage release as a prerelease."; exit 1; }
+            args+=(--tag stage)
+          fi
+          npm publish "${args[@]}"
         env:
+          IS_PRERELEASE: ${{ github.event.release.prerelease }}
           NPM_REGISTRY: ${{ github.event.inputs.registry || 'https://registry.npmjs.org' }}
