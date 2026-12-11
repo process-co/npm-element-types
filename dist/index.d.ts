@@ -1441,10 +1441,10 @@ export type SignalProducerDeclaration = {
     provider: string;
     /** Named mapped inputs that affect the remote registration. Omit to include all. */
     changeKey?: string[];
-    /** Deliver the normalized, redacted captured ingress through the compiled
-     * input projection. No run/$emit transformation is replayed on delivery. */
+    /** captured-ingress delivers normalized requests. signal-emissions delivers
+     * the events emitted by the published signal handler. */
     delivery?: {
-        kind: 'captured-ingress';
+        kind: 'captured-ingress' | 'signal-emissions';
         version: 1;
     };
     authentication?: 'none' | 'provider' | 'hmac' | 'custom';

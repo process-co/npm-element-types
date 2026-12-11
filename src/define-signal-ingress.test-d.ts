@@ -54,3 +54,18 @@ defineSignal({
         },
     },
 });
+
+defineSignal({
+    type: 'signal',
+    producer: {
+        kind: 'webEvent',
+        provider: 'fixture',
+        authentication: 'hmac',
+        delivery: { kind: 'signal-emissions', version: 1 },
+    },
+    methods: {
+        async run() {
+            this.$emit({ verified: true }, { id: 'event-id' });
+        },
+    },
+});
