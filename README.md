@@ -27,6 +27,18 @@ npm install git+https://github.com/process-co/npm-element-types.git#v0.0.1
 npm install git+https://github.com/process-co/npm-element-types.git#main
 ```
 
+## Element authoring requirements
+
+Write element source in strict TypeScript, including shared code, tests and upstream migrations. Use `.mts` for ESM, `.ts` for TypeScript modules and `.tsx` for JSX. Never author `.js`, `.mjs`, `.cjs` or `.jsx` source. The compiler emits JavaScript into the build directory. A NodeNext import such as `./client.mjs` can resolve to `client.mts` during type checking.
+
+| Definition | Required helper from `@process.co/element-types` | Example source |
+| --- | --- | --- |
+| App | `defineApp` | `example.app.mts` |
+| Action | `defineAction` | `actions/send/send.mts` |
+| Signal or trigger | `defineSignal` | `sources/receive/receive.mts` |
+
+Default-export each definition using its helper. Implement action and signal handlers in `methods.run`. Let the helper infer `this` and the handler parameters. Plain object exports and top-level `run` are legacy compatibility formats. Include every source and test file in the strict TypeScript project. Before publishing, build from a clean checkout, run tests and check the operation keys discovered by the Process loader.
+
 ## Element modules
 
 Actions, signals, and sources expose their selected source entry read-only by
@@ -70,7 +82,7 @@ constructed by the trusted execution service, never from action inputs.
 ### App (`defineApp`)
 
 ```typescript
-import { defineApp, type DeriveAppInstance } from '@process.co/element-types';
+import { defineApp } from '@process.co/element-types';
 
 const exampleApp = defineApp({
   type: 'app',
@@ -82,7 +94,7 @@ const exampleApp = defineApp({
     },
   } as const,
   methods: {
-    async ping(this: DeriveAppInstance<typeof exampleApp>) {
+    async ping() {
       return { ok: true };
     },
   },
@@ -98,22 +110,24 @@ export default exampleApp;
 import {
   defineAction,
   type ActionReentryOptions,
-  type DeriveActionInstance,
 } from '@process.co/element-types';
 
-export const sendMessage = defineAction({
+// Supply this function from your application's delivery code.
+declare function requestApproval(url: string): Promise<void>;
+
+export default defineAction({
   type: 'action',
   app: 'example_app',
   key: 'send_message',
   props: { /* … */ } as const,
   methods: {
-    async run(this: DeriveActionInstance<typeof sendMessage>, params) {
+    async run(params) {
       // params.$ — FlowFunctions, send, stash, etc.
       const approval = await params.$.continuation('onApproval', {
         ttlSeconds: 15 * 60,
         channel: 'email',
       });
-      // Send approval.url; approval.urlFor({ channel: 'sms' }) reuses the key.
+      await requestApproval(approval.url);
       return {};
     },
   },
@@ -133,12 +147,12 @@ callback names fail at runtime rather than falling back to `run`.
 
 ### Signal (`defineSignal`)
 
-Signals handle inbound events (webhooks, etc.) via **`run`**. Optional **`hooks`** run on publish/save and lifecycle transitions.
+Signals handle inbound events in `methods.run`. Use `hooks` for configuration and lifecycle transitions. Saving a draft does not activate a trigger.
 
 ```typescript
 import { defineSignal } from '@process.co/element-types';
 
-export const inboundWebhook = defineSignal({
+export default defineSignal({
   type: 'signal',
   app: 'example_app',
   key: 'inbound_webhook',
@@ -285,7 +299,7 @@ const EmailMessage = defineInterfaceType({
   schema: emailMessageSchema,
 });
 
-export default defineSource({
+export default defineSignal({
   type: 'source',
   interfaces: {
     native: 'process.smtp.inbound-message@1',
