@@ -111,4 +111,6 @@ export type ProcessElementCliOutputWire = {
   credentials: unknown[];
   /** Compiled, validated interface graph fragment published with this exact element build. */
   interfaceRegistry?: InterfaceRegistryManifest;
+  /** Explicit provider declaration from the app module. No installation or exposure is implied. */
+  mcpRegistration?: import('./mcp-registration').ElementMcpRegistration;
 };

@@ -1,6 +1,7 @@
 import type { OperationAttestations } from './action-capability';
 /// <reference types="node" />
 import type { z } from 'zod';
+export { ElementMcpRegistrationSchema, type ElementMcpRegistration } from './mcp-registration';
 export type { SignalSimulationDeclaration, SignalSimulationUiProps, SignalSimulationValue } from './signal-simulation';
 import './schema-documentation';
 
