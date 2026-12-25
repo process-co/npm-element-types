@@ -1590,7 +1590,7 @@ export type PropType<T> =
     : T extends { props: Record<string, any>; methods: Record<string, any> }
     ? DeriveAppInstance<T>
     // 2. If T is a propDefinition, resolve from propDefinitions or props
-    : T extends { propDefinition: readonly [infer App, infer PropName] }
+    : T extends { propDefinition: readonly [infer App, infer PropName, unknown?] }
     ? App extends { propDefinitions: Record<string, any> }
     ? PropName extends keyof App["propDefinitions"]
     ? PropType<App["propDefinitions"][PropName]>
@@ -1658,7 +1658,7 @@ export type DeriveAppInstance<T> =
 type IsHttpInterfacePropDef<P> =
     P extends { type: '$.interface.http' }
     ? true
-    : P extends { propDefinition: readonly [infer App, infer PropName] }
+    : P extends { propDefinition: readonly [infer App, infer PropName, unknown?] }
     ? App extends { propDefinitions: Record<string, any> }
         ? PropName extends keyof App['propDefinitions']
             ? App['propDefinitions'][PropName] extends { type: '$.interface.http' }

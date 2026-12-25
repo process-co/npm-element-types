@@ -1021,7 +1021,7 @@ export type PropType<T> = T extends {
     props: Record<string, any>;
     methods: Record<string, any>;
 } ? DeriveAppInstance<T> : T extends {
-    propDefinition: readonly [infer App, infer PropName];
+    propDefinition: readonly [infer App, infer PropName, unknown?];
 } ? App extends {
     propDefinitions: Record<string, any>;
 } ? PropName extends keyof App["propDefinitions"] ? PropType<App["propDefinitions"][PropName]> : App extends {
@@ -1062,7 +1062,7 @@ export type DeriveAppInstance<T> = Spread<Omit<T, "props" | "propDefinitions" | 
 type IsHttpInterfacePropDef<P> = P extends {
     type: '$.interface.http';
 } ? true : P extends {
-    propDefinition: readonly [infer App, infer PropName];
+    propDefinition: readonly [infer App, infer PropName, unknown?];
 } ? App extends {
     propDefinitions: Record<string, any>;
 } ? PropName extends keyof App['propDefinitions'] ? App['propDefinitions'][PropName] extends {

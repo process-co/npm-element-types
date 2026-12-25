@@ -53,8 +53,16 @@ the values independently of source visibility.
 
 ### Credential targets for owned actions
 
-An authenticated action exposed through a source offer must declare where each
-credential belongs. These declarations contain references, never secret values:
+For one authenticated app, include the app in `props`. The compiler derives
+the provider and slot ID from the app namespace (lowercase with underscores
+converted to hyphens). The property name identifies the runtime instance.
+For example, `props: { cms: contentful_api }` binds `contentful-api` to
+`this.cms`. Call app methods there. App methods and their dependent options
+read the selected account through `this.$auth`. OAuth client configuration
+does not add another account.
+
+Declare explicit targets for multiple accounts, nested apps, custom provider
+IDs or root authentication.
 
 ```typescript
 credentialSlots: [
@@ -68,9 +76,7 @@ targets the action's own `$auth`. Every authenticated app needs its own slot.
 Slot IDs and paths must be unique, even when two app properties use the same
 module. The source offer maps each credential requirement with
 `runtimeBinding: { kind: 'element-auth', slot: 'sender' }` and the matching
-`providerId`. Builds reject missing or conflicting mappings. Authenticated
-owned actions require a rebuild with this declaration; no first-account fallback
-is inferred. Runtime support must be enabled by the host before such an offer
+`providerId`. Builds reject missing or conflicting mappings. Rebuild existing actions to publish their derived slots. Runtime support must be enabled by the host before such an offer
 can execute.
 
 Runtime integrations use `ElementCredentialLayoutSchema` for the sealed
