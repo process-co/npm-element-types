@@ -35,6 +35,8 @@ export type ISlotDefinition = {
     /** Optional generic execution and presentation contract for this container. */
     control?: SlotControlDefinition;
     showBranchLabels?: boolean;
+    /** Canvas layout only. Omitted declarations display branches side by side. */
+    presentation?: 'side-by-side' | 'accordion';
     activeSlotId?: string;
     activeSlotLabel?: string;
     hideDisabled?: boolean;

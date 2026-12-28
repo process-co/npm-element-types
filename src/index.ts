@@ -1779,9 +1779,15 @@ export type ModuleWithThis<T> = T & ThisType<DeriveActionInstance<T>>;
 //     }
 // }
 
+/** Accept branch lists authored with `as const` as well as mutable SDK definitions. */
+type AuthoredActionSlots = Omit<ISlotDefinition, 'slots'> & {
+    slots?: Readonly<ISlotDefinition['slots']>;
+};
+
 // Action-specific types
 export interface Action<P extends Record<string, any> = Record<string, any>> extends ModuleDefinition {
     credentialSlots?: import('./credential-runtime-slots').ElementCredentialSlots;
+    slots?: AuthoredActionSlots;
     type: "action";
     props: P;
     run: (this: DeriveActionInstance<Action<P>>, params: ActionRunOptions) => Promise<unknown>;
@@ -2000,6 +2006,7 @@ export type ActionMethods = ActionMethodsRun | ActionMethodsLegacyTopLevelRun;
 
 /** Structural requirements for an action module (tooling; prefer {@link defineAction}). */
 export type ActionDefinitionShape<T> = OperationAttestations & {
+    slots?: AuthoredActionSlots;
     methods: Record<string, unknown> & {
         run: (this: DeriveActionInstance<T>, params: ActionRunOptions) => Promise<unknown>;
     };
@@ -2027,6 +2034,7 @@ export type ActionMethodsWithThis<T> = T &
 export function defineAction<
     const T extends ActionMethods & { type: 'action' } & ElementSemanticInterfaceMetadata & Record<string, unknown>,
 >(action: ActionMethodsWithThis<T> & OperationAttestations & {
+    slots?: AuthoredActionSlots;
     tableAdaptor?: import('./data-adapter').TableAdapterDefinition;
     surfaces?: import('./action-surface').ActionSurfaceDefinitions;
     capabilityClaims?: import('./action-capability').ActionCapabilityClaims;

@@ -25,10 +25,17 @@ const httpApp = defineApp({
     },
 } as const);
 
+const branches = [{ type: 'static', id: 'success' }] as const;
+
 const _action = defineAction({
     type: 'action',
     key: 'test-action',
     version: '1.0.0',
+    slots: {
+        showBranchLabels: true,
+        presentation: 'accordion',
+        slots: branches,
+    },
     props: {
         label: { type: 'string', default: '' },
         http: httpApp,
@@ -92,6 +99,14 @@ const _action = defineAction({
 });
 
 export type _actionType = typeof _action;
+
+const _presentation: 'accordion' = _action.slots.presentation;
+defineAction({
+    type: 'action',
+    // @ts-expect-error Only the supported branch layouts may be declared.
+    slots: { presentation: 'grid' },
+    methods: { async run() {} },
+});
 
 type _runParams = Parameters<NonNullable<typeof _action.methods>['run']>[0];
 type _runDollar = _runParams['$'];

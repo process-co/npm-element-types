@@ -51,6 +51,19 @@ Keep secret values out of connector source and compiled artifacts. Declare
 credential requirements and secret references; runtime authorization resolves
 the values independently of source visibility.
 
+### Branch layout
+
+Actions with branches can set `slots.presentation` alongside `slots.showBranchLabels`.
+The canvas displays branches side by side by default. Set `presentation: 'accordion'`
+to stack them in expandable sections, or `presentation: 'side-by-side'` to choose
+the default explicitly. This setting leaves branch selection and execution unchanged.
+
+The new canvas shows a custom label when provided. For unnamed branches it uses
+`labelPlaceholderTemplate` (for example, `Case {{POSITION}}` with one-based
+collection positions) or `labelPlaceholderValue` for a static branch.
+`showBranchLabels: false` hides these names while preserving explicit
+`branchValue` markers such as `IF` and `ELSE`.
+
 ### Credential targets for owned actions
 
 For one authenticated app, include the app in `props`. The compiler derives

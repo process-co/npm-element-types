@@ -6,6 +6,14 @@ declare const _action: {
     readonly type: "action";
     readonly key: "test-action";
     readonly version: "1.0.0";
+    readonly slots: {
+        readonly showBranchLabels: true;
+        readonly presentation: "accordion";
+        readonly slots: readonly [{
+            readonly type: "static";
+            readonly id: "success";
+        }];
+    };
     readonly props: {
         readonly label: {
             readonly type: "string";
