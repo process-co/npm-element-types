@@ -8,6 +8,7 @@ import {
     type ActionRunOptions,
     type DeriveActionInstance,
     type DeriveEmbeddedAppPropInstance,
+    type SlotControlRuntimeDefinition,
     type WorkflowContinuationTimeoutSignal,
 } from './index';
 
@@ -16,6 +17,11 @@ const _timeoutSignal: WorkflowContinuationTimeoutSignal = {
     deadlineAt: '2026-08-01T12:00:00Z',
 };
 void _timeoutSignal;
+
+const _orderedCatch: SlotControlRuntimeDefinition = { strategy: 'native', intrinsic: 'try-catch', version: 2 };
+// @ts-expect-error Only Try Catch declares a second native contract.
+const _invalidSwitch: SlotControlRuntimeDefinition = { strategy: 'native', intrinsic: 'switch', version: 2 };
+void [_orderedCatch, _invalidSwitch];
 
 const httpApp = defineApp({
     type: 'app',

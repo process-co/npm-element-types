@@ -57,12 +57,9 @@ export type SlotControlExecutionDefinition = {
  * `concurrent`, and `iterate` describe graph behavior, while this declaration
  * decides whether the element host is invoked at all.
  */
-export type SlotControlRuntimeDefinition = {
-  strategy: 'native';
-  intrinsic: string;
-  /** Contract version understood by the gateway intrinsic registry. */
-  version: 1;
-};
+export type SlotControlRuntimeDefinition =
+  | { strategy: 'native'; intrinsic: string; version: 1 }
+  | { strategy: 'native'; intrinsic: 'try-catch'; version: 2 };
 
 export type SlotControlSurfaceNodeDefinition = {
   title?: string;
