@@ -1137,6 +1137,8 @@ export interface Action<P extends Record<string, any> = Record<string, any>> ext
     interfaceSubscriptions?: ActionInterfaceSubscriptionsDefinition<Action<P>>;
 }
 export interface Signal<P extends Record<string, any> = Record<string, any>> extends OperationAttestations {
+    /** Effects of each lifecycle method, independent of methods.run. */
+    hookEffects?: import('./signal-hook-effects').SignalHookEffects;
     type: "signal";
     app: string;
     props: P;
@@ -1332,6 +1334,8 @@ export type SignalSaveHostParameters = {
 export type SignalHostHookMethod<T> = (this: DeriveSignalHookInstance<T>, params: SignalHostHookParameters) => unknown | Promise<unknown>;
 export type SignalSaveHookMethod<T> = (this: DeriveSignalHookInstance<T>, params: SignalSaveHostParameters) => unknown | Promise<unknown>;
 export type SignalHooksDefinition<T> = {
+    /** Historical backfill metadata only. The host does not schedule deploy. */
+    deploy?: () => unknown | Promise<unknown>;
     deactivate?: SignalHostHookMethod<T>;
     destroy?: SignalHostHookMethod<T>;
     activate?: SignalHostHookMethod<T>;
@@ -1346,6 +1350,8 @@ export type SignalHooksDefinition<T> = {
  * {@link ThisType}<{@link DeriveSignalHookInstance}<T>> (avoids circular `T` and empty `this`).
  */
 export type SignalHooksContextualDefinition = {
+    /** Historical backfill metadata only. The host does not schedule deploy. */
+    deploy?: () => unknown | Promise<unknown>;
     deactivate?: (params: SignalHostHookParameters) => unknown | Promise<unknown>;
     destroy?: (params: SignalHostHookParameters) => unknown | Promise<unknown>;
     activate?: (params: SignalHostHookParameters) => unknown | Promise<unknown>;
@@ -1359,6 +1365,8 @@ export type SignalHooksContextualDefinition = {
 export type SignalHooksWithThis<T> = SignalHooksContextualDefinition & ThisType<DeriveSignalHookInstance<T>>;
 /** Structural requirements for a signal module (used by tooling; prefer {@link defineSignal}). */
 export type SignalDefinitionShape<T> = OperationAttestations & {
+    /** Effects of each lifecycle method, independent of methods.run. */
+    hookEffects?: import('./signal-hook-effects').SignalHookEffects;
     credentialSlots?: import('./credential-runtime-slots').ElementCredentialSlots;
     /**
      * Static edge-ingress declaration authored on the element definition.
@@ -1495,6 +1503,8 @@ export type SignalProducerDeclaration = {
 };
 /** Optional static metadata accepted on every signal definition. */
 export type SignalStaticMetadata = OperationAttestations & {
+    /** Effects of each lifecycle method, independent of methods.run. */
+    hookEffects?: import('./signal-hook-effects').SignalHookEffects;
     /**
      * Static edge-ingress filter chain for this signal. The element definition
      * uses `ingress.filters`; save/publish materializes it to the reserved row
@@ -1550,6 +1560,7 @@ export type ElementUIProps<T> = {
 };
 export * from './action-surface';
 export * from './action-capability';
+export * from './signal-hook-effects';
 export * from './credential-verification';
 export type WithThis<T> = T extends {
     methods: Record<string, any>;

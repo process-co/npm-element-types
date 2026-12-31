@@ -54,4 +54,16 @@ export declare function operationIsReadOnly(operation: OperationAttestations, cl
 export declare function resolveActionCapabilityEffect(claim: Pick<ActionCapabilityClaim, 'capability' | 'effect'>): ActionCapabilityEffect;
 /** Validate and normalize untrusted action capability metadata before ingest. */
 export declare function parseActionCapabilityClaims(value: unknown): ActionCapabilityClaims;
+/** Validate the run boundary without inspecting credentials, options or lifecycle metadata. */
+export declare function parseRunEffects(operation: OperationAttestations & {
+    capabilityClaims?: unknown;
+}): OperationAttestations | {
+    capabilityClaims: ActionCapabilityClaims;
+    /** The target data remains unchanged. Provider-side logging can still occur. */
+    readOnly?: boolean;
+    /** The operation causes no externally observable side effects. */
+    noSideEffects?: boolean;
+    /** Invoking this operation cannot incur a third-party usage charge for the user. */
+    noCost?: boolean;
+};
 //# sourceMappingURL=action-capability.d.ts.map

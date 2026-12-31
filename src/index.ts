@@ -1796,6 +1796,8 @@ export interface Action<P extends Record<string, any> = Record<string, any>> ext
 }
 
 export interface Signal<P extends Record<string, any> = Record<string, any>> extends OperationAttestations {
+    /** Effects of each lifecycle method, independent of methods.run. */
+    hookEffects?: import('./signal-hook-effects').SignalHookEffects;
     type: "signal";
     app: string;
     props: P;
@@ -2072,6 +2074,8 @@ export type SignalSaveHookMethod<T> = (
 ) => unknown | Promise<unknown>;
 
 export type SignalHooksDefinition<T> = {
+    /** Historical backfill metadata only. The host does not schedule deploy. */
+    deploy?: () => unknown | Promise<unknown>;
     deactivate?: SignalHostHookMethod<T>;
     destroy?: SignalHostHookMethod<T>;
     activate?: SignalHostHookMethod<T>;
@@ -2087,6 +2091,8 @@ export type SignalHooksDefinition<T> = {
  * {@link ThisType}<{@link DeriveSignalHookInstance}<T>> (avoids circular `T` and empty `this`).
  */
 export type SignalHooksContextualDefinition = {
+    /** Historical backfill metadata only. The host does not schedule deploy. */
+    deploy?: () => unknown | Promise<unknown>;
     deactivate?: (params: SignalHostHookParameters) => unknown | Promise<unknown>;
     destroy?: (params: SignalHostHookParameters) => unknown | Promise<unknown>;
     activate?: (params: SignalHostHookParameters) => unknown | Promise<unknown>;
@@ -2103,6 +2109,8 @@ export type SignalHooksWithThis<T> = SignalHooksContextualDefinition &
 
 /** Structural requirements for a signal module (used by tooling; prefer {@link defineSignal}). */
 export type SignalDefinitionShape<T> = OperationAttestations & {
+    /** Effects of each lifecycle method, independent of methods.run. */
+    hookEffects?: import('./signal-hook-effects').SignalHookEffects;
     credentialSlots?: import('./credential-runtime-slots').ElementCredentialSlots;
     /**
      * Static edge-ingress declaration authored on the element definition.
@@ -2267,6 +2275,8 @@ export type SignalProducerDeclaration =
 
 /** Optional static metadata accepted on every signal definition. */
 export type SignalStaticMetadata = OperationAttestations & {
+    /** Effects of each lifecycle method, independent of methods.run. */
+    hookEffects?: import('./signal-hook-effects').SignalHookEffects;
     /**
      * Static edge-ingress filter chain for this signal. The element definition
      * uses `ingress.filters`; save/publish materializes it to the reserved row
@@ -2342,6 +2352,7 @@ export type ElementUIProps<T> = {
 
 export * from './action-surface';
 export * from './action-capability';
+export * from './signal-hook-effects';
 export * from './credential-verification';
 
 // Utility type to automatically infer the correct this context for methods

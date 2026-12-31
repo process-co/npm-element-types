@@ -30,6 +30,7 @@ export type ProcessElementPropCliWire = {
  * This is what sits in **`IProcessDefinitionUIInfo.actions[]`** after the process loader runs.
  */
 export type ProcessElementActionCliWire = OperationAttestations & {
+    effectSchemaVersion?: 1;
     credentialSlots?: import('./credential-runtime-slots').ElementCredentialSlots;
     type: 'action';
     key: string;
@@ -58,6 +59,7 @@ export type ProcessElementActionCliWire = OperationAttestations & {
  * One signal row from **`loadElementPointers`** for a Process element.
  */
 export type ProcessElementSignalCliWire = OperationAttestations & {
+    effectSchemaVersion?: 1;
     credentialSlots?: import('./credential-runtime-slots').ElementCredentialSlots;
     type: 'signal';
     key: string;
@@ -73,6 +75,7 @@ export type ProcessElementSignalCliWire = OperationAttestations & {
     icon?: unknown;
     ingress?: IngressFiltersPolicy;
     hooks?: boolean;
+    hookEffects?: import('./signal-hook-effects').SignalHookEffects;
     hookKinds?: Array<'save' | 'activate' | 'deactivate' | 'destroy'>;
     producer?: unknown;
     capabilityClaims?: ActionCapabilityClaims;

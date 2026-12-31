@@ -388,6 +388,60 @@ and billing tiers for which the method can run. Omit a declaration when its
 guarantee is unknown. A policy can require any combination of guarantees.
 Ordinary execution has no third-party cost restriction.
 
+### Operation effect standard (v1)
+
+Classify each execution independently. Put `readOnly` and `noSideEffects` on
+each `defineAction` and `defineSignal` for **every** path through `methods.run`.
+Include helper calls, retries, recovery, optional input modes and delegated work.
+The compiler marks the pair as effect schema version 1. Existing definitions
+without the pair retain their previous evidence. An omitted guarantee stays
+unknown and cannot satisfy a policy that requires it.
+
+| Operation | readOnly | noSideEffects |
+| --- | --- | --- |
+| Local value conversion or emitting only the declared signal output | true | true |
+| Provider lookup, HTTP response, or recording a private polling cursor | true | false |
+| Registering or removing a webhook, writing records, sending mail | false | false |
+| Generic request with a selectable method or unknown delegated code | false | false |
+
+A false value withholds a guarantee. A potentially mutating path counts as
+Write. A Read badge describes target data only. Authentication never determines
+either flag. Set `noCost: true` only when no supported account or input can
+incur a third-party charge. Preserve the precise disposition, reversibility,
+settlement and scopes of existing capability claims. A read or purity guarantee
+cannot contradict a declared mutation or override canonical write semantics.
+
+For signals, map **every implemented hook** separately in `hookEffects`. An
+installation that subscribes to events can still have a purely local receiver.
+The following fields belong on the signal definition alongside its methods.
+
+```ts
+const effects = {
+  readOnly: true,
+  noSideEffects: true,
+  noCost: true,
+  hookEffects: {
+    activate: { readOnly: false, noSideEffects: false },
+    deactivate: { readOnly: false, noSideEffects: false },
+  },
+} as const;
+```
+
+- `save` prepares local configuration only. It must be read-only and free of
+  external effects. `activate`, `deactivate` and `destroy` describe their actual
+  provider operations. Historical `deploy` backfill gets its own declaration
+  when present. Declaring an effect never schedules a hook.
+- `optionsCapabilityClaims` apply to choice loading. `capabilityClaims` and the
+  top-level guarantees apply to execution. Code that renews a subscription
+  during a timer event must include that mutation in the signal run.
+- The compiler checks hook coverage from the loaded definition without running
+  the hooks. The private operation index stores the run and hook metadata
+  separately for that exact build. Workflow execution considers reachable
+  runs, including recovery paths. It does not inherit setup effects.
+- Check the strict TypeScript build, method tests and actual loader output
+  before release. Verify subscription ownership on retries and cleanup with
+  provider fixtures. A new deployment must preserve existing release pins.
+
 ### Dynamic options capability declarations
 
 Actions and signals may declare `optionsCapabilityClaims` separately from their

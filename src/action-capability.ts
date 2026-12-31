@@ -257,3 +257,20 @@ export function parseActionCapabilityClaims(value: unknown): ActionCapabilityCla
     }
     return claims;
 }
+
+/** Validate the run boundary without inspecting credentials, options or lifecycle metadata. */
+export function parseRunEffects(operation: OperationAttestations & { capabilityClaims?: unknown }) {
+    const run = parseOperationAttestations(operation);
+    if (run.readOnly === false && run.noSideEffects === true) {
+        throw new TypeError('A potentially mutating operation cannot guarantee noSideEffects');
+    }
+    if (operation.capabilityClaims === undefined) return run;
+    const capabilityClaims = parseActionCapabilityClaims(operation.capabilityClaims);
+    if ((run.readOnly || run.noSideEffects) && capabilityClaims.some(claim => {
+        const effect = claim.effect ?? WELL_KNOWN_EFFECTS[claim.capability];
+        return effect && effect.disposition !== 'observe';
+    })) {
+        throw new TypeError('Run guarantees conflict with a mutating capability');
+    }
+    return { ...run, capabilityClaims };
+}
