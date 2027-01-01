@@ -50,8 +50,8 @@ export declare const CompiledInterfaceOwnerSchema: z.ZodDiscriminatedUnion<[z.Zo
 }, z.core.$strict>], "scope">;
 export declare const CompiledInterfaceJsonSchemaSchema: z.ZodRecord<z.ZodString, z.ZodUnknown>;
 export declare const CompiledInterfaceDataClassificationSchema: z.ZodUnion<readonly [z.ZodEnum<{
-    public: "public";
     internal: "internal";
+    public: "public";
     confidential: "confidential";
     restricted: "restricted";
     "personal-data": "personal-data";
@@ -94,8 +94,8 @@ export declare const CompiledInterfaceDefinitionSchema: z.ZodObject<{
         }, z.core.$strict>;
     }, z.core.$strict>;
     dataClassifications: z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
-        public: "public";
         internal: "internal";
+        public: "public";
         confidential: "confidential";
         restricted: "restricted";
         "personal-data": "personal-data";
@@ -151,8 +151,8 @@ export declare const CompiledInterfaceDefinitionArtifactSchema: z.ZodObject<{
             }, z.core.$strict>;
         }, z.core.$strict>;
         dataClassifications: z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
-            public: "public";
             internal: "internal";
+            public: "public";
             confidential: "confidential";
             restricted: "restricted";
             "personal-data": "personal-data";
@@ -203,9 +203,9 @@ export declare const CompiledMappingReferenceSchema: z.ZodObject<{
 export declare const CompiledElementInterfaceOperationSchema: z.ZodObject<{
     operation: z.ZodObject<{
         kind: z.ZodEnum<{
-            source: "source";
             action: "action";
             signal: "signal";
+            source: "source";
         }>;
         key: z.ZodString;
         fern: z.ZodString;
@@ -305,8 +305,8 @@ export declare const InterfaceRegistryManifestSchema: z.ZodObject<{
                 }, z.core.$strict>;
             }, z.core.$strict>;
             dataClassifications: z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
-                public: "public";
                 internal: "internal";
+                public: "public";
                 confidential: "confidential";
                 restricted: "restricted";
                 "personal-data": "personal-data";
@@ -369,9 +369,9 @@ export declare const InterfaceRegistryManifestSchema: z.ZodObject<{
                 probabilistic: "probabilistic";
             }>;
             status: z.ZodEnum<{
+                deprecated: "deprecated";
                 draft: "draft";
                 published: "published";
-                deprecated: "deprecated";
             }>;
             contentDigest: z.ZodString;
         }, z.core.$strict>;
@@ -397,9 +397,9 @@ export declare const InterfaceRegistryManifestSchema: z.ZodObject<{
                         probabilistic: "probabilistic";
                     }>;
                     status: z.ZodEnum<{
+                        deprecated: "deprecated";
                         draft: "draft";
                         published: "published";
-                        deprecated: "deprecated";
                     }>;
                     contentDigest: z.ZodString;
                 }, z.core.$strict>;
@@ -461,9 +461,9 @@ export declare const InterfaceRegistryManifestSchema: z.ZodObject<{
     operations: z.ZodArray<z.ZodObject<{
         operation: z.ZodObject<{
             kind: z.ZodEnum<{
-                source: "source";
                 action: "action";
                 signal: "signal";
+                source: "source";
             }>;
             key: z.ZodString;
             fern: z.ZodString;

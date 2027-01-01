@@ -164,6 +164,69 @@ receives the normal trusted host as `$` and its external callback payload as
 `SignalReentryOptions<YourPayload>`) to make that payload explicit. Unknown
 callback names fail at runtime rather than falling back to `run`.
 
+### Typed action failures
+
+Use `errorDetails` to declare what a workflow may receive if an action fails.
+Give each recoverable code a closed JSON Schema object. Keep the declaration
+literal so `createActionError` can check the code, field names and types in
+`methods.run`.
+
+```typescript
+import { createActionError, defineAction, type ActionErrorDetails } from '@process.co/element-types';
+
+const errorDetails = {
+  DeliveryUnknown: {
+    type: 'object',
+    additionalProperties: false,
+    properties: {
+      requestId: { type: 'string' },
+      completedIds: { type: 'array', items: { type: 'string' } },
+    },
+    required: ['requestId', 'completedIds'],
+  },
+} as const satisfies ActionErrorDetails;
+
+// The provider client returns the confirmed deliveries and a lookup key.
+declare function deliver(): Promise<{ confirmed: boolean; requestId: string; completedIds: string[] }>;
+
+export default defineAction({
+  type: 'action',
+  key: 'example-notify',
+  name: 'Notify attendees',
+  readOnly: false,
+  noSideEffects: false,
+  props: {},
+  errorDetails,
+  methods: {
+    async run(): Promise<void> {
+      const { confirmed, requestId, completedIds } = await deliver();
+      if (!confirmed) {
+        throw createActionError(errorDetails, 'DeliveryUnknown', 'Delivery confirmation timed out', {
+          requestId, completedIds,
+        });
+      }
+    },
+  },
+});
+```
+
+All group catches have a base `WorkflowError` with `code`, `message` and
+`elementId`. Use `CaughtWorkflowError<typeof errorDetails>` for a typed
+handler in TypeScript. In a `DeliveryUnknown` group catch, read
+`$.context.error.details?.requestId` and `$.context.error.details?.completedIds`.
+The optional access covers other steps that raise the same code without data. Check the provider's delivery record
+before resending any message whose outcome is unknown. A failed step has no
+successful result. The trigger and completed earlier steps remain in scope.
+
+Codes start with a letter and may contain up to 64 letters, digits, periods,
+hyphens or underscores. The runtime reserves `EXECUTION_CANCELED`. Fields
+may use string, boolean, integer, number, null, arrays with `items`, and nested
+objects with `properties` and `additionalProperties: false`. Use `required`
+for mandatory fields and `title` or `description` for documentation. The
+schema and payload each allow up to 64 KiB of JSON and 24 levels of fields.
+Keep secrets, credentials and raw provider responses out of the message and
+details. The host validates the payload against the selected definition.
+
 ### Signal (`defineSignal`)
 
 Signals handle inbound events in `methods.run`. Use `hooks` for configuration and lifecycle transitions. Saving a draft does not activate a trigger.

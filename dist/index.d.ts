@@ -1,6 +1,7 @@
 import type { OperationAttestations } from './action-capability';
 import type { z } from 'zod';
 export { ElementMcpRegistrationSchema, type ElementMcpRegistration } from './mcp-registration';
+export * from './action-error-details';
 export type { SignalSimulationDeclaration, SignalSimulationUiProps, SignalSimulationValue } from './signal-simulation';
 import './schema-documentation';
 export type ElementString = {
@@ -1286,6 +1287,8 @@ export type ActionMethodsLegacyTopLevelRun = {
 export type ActionMethods = ActionMethodsRun | ActionMethodsLegacyTopLevelRun;
 /** Structural requirements for an action module (tooling; prefer {@link defineAction}). */
 export type ActionDefinitionShape<T> = OperationAttestations & {
+    /** Safe, code-specific data a workflow catch can recover. */
+    errorDetails?: import('./action-error-details').ActionErrorDetails;
     slots?: AuthoredActionSlots;
     methods: Record<string, unknown> & {
         run: (this: DeriveActionInstance<T>, params: ActionRunOptions) => Promise<unknown>;
@@ -1312,6 +1315,8 @@ export type ActionMethodsWithThis<T> = T & ThisType<DeriveActionInstance<T>> & (
 export declare function defineAction<const T extends ActionMethods & {
     type: 'action';
 } & ElementSemanticInterfaceMetadata & Record<string, unknown>>(action: ActionMethodsWithThis<T> & OperationAttestations & {
+    /** Safe, code-specific data a workflow catch can recover. */
+    errorDetails?: import('./action-error-details').ActionErrorDetails;
     slots?: AuthoredActionSlots;
     tableAdaptor?: import('./data-adapter').TableAdapterDefinition;
     surfaces?: import('./action-surface').ActionSurfaceDefinitions;

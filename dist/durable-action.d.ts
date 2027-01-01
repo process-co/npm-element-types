@@ -1,16 +1,16 @@
 import { z } from 'zod';
 export declare const DurableActionLifecycleSchema: z.ZodEnum<{
-    proposed: "proposed";
-    executing: "executing";
+    unknown: "unknown";
     succeeded: "succeeded";
     failed: "failed";
-    denied: "denied";
     cancelled: "cancelled";
-    unknown: "unknown";
     preparing: "preparing";
+    proposed: "proposed";
     waiting: "waiting";
+    executing: "executing";
     observing: "observing";
     reconciling: "reconciling";
+    denied: "denied";
     expired: "expired";
 }>;
 export declare const DurableActionEffectBindingSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
@@ -51,16 +51,16 @@ declare const DurableActionEffectSchema: z.ZodObject<{
         targetSchema: z.ZodOptional<z.ZodUnknown>;
         defaultWritePolicy: z.ZodOptional<z.ZodEnum<{
             error: "error";
+            replace: "replace";
             first: "first";
             last: "last";
-            replace: "replace";
             deepMerge: "deepMerge";
             append: "append";
             keyed: "keyed";
         }>>;
         targetCoverage: z.ZodOptional<z.ZodEnum<{
-            partial: "partial";
             required: "required";
+            partial: "partial";
             all: "all";
         }>>;
         rules: z.ZodArray<z.ZodObject<{
@@ -73,26 +73,26 @@ declare const DurableActionEffectSchema: z.ZodObject<{
                 number: "number";
                 boolean: "boolean";
                 object: "object";
-                integer: "integer";
-                array: "array";
                 null: "null";
                 unknown: "unknown";
+                array: "array";
+                integer: "integer";
             }>>;
             destinationType: z.ZodOptional<z.ZodEnum<{
                 string: "string";
                 number: "number";
                 boolean: "boolean";
                 object: "object";
-                integer: "integer";
-                array: "array";
                 null: "null";
                 unknown: "unknown";
+                array: "array";
+                integer: "integer";
             }>>;
             writePolicy: z.ZodOptional<z.ZodEnum<{
                 error: "error";
+                replace: "replace";
                 first: "first";
                 last: "last";
-                replace: "replace";
                 deepMerge: "deepMerge";
                 append: "append";
                 keyed: "keyed";
@@ -117,16 +117,16 @@ declare const DurableActionEffectSchema: z.ZodObject<{
         targetSchema: z.ZodOptional<z.ZodUnknown>;
         defaultWritePolicy: z.ZodOptional<z.ZodEnum<{
             error: "error";
+            replace: "replace";
             first: "first";
             last: "last";
-            replace: "replace";
             deepMerge: "deepMerge";
             append: "append";
             keyed: "keyed";
         }>>;
         targetCoverage: z.ZodOptional<z.ZodEnum<{
-            partial: "partial";
             required: "required";
+            partial: "partial";
             all: "all";
         }>>;
         rules: z.ZodArray<z.ZodObject<{
@@ -139,26 +139,26 @@ declare const DurableActionEffectSchema: z.ZodObject<{
                 number: "number";
                 boolean: "boolean";
                 object: "object";
-                integer: "integer";
-                array: "array";
                 null: "null";
                 unknown: "unknown";
+                array: "array";
+                integer: "integer";
             }>>;
             destinationType: z.ZodOptional<z.ZodEnum<{
                 string: "string";
                 number: "number";
                 boolean: "boolean";
                 object: "object";
-                integer: "integer";
-                array: "array";
                 null: "null";
                 unknown: "unknown";
+                array: "array";
+                integer: "integer";
             }>>;
             writePolicy: z.ZodOptional<z.ZodEnum<{
                 error: "error";
+                replace: "replace";
                 first: "first";
                 last: "last";
-                replace: "replace";
                 deepMerge: "deepMerge";
                 append: "append";
                 keyed: "keyed";
@@ -180,17 +180,17 @@ declare const DurableActionDefinitionObjectSchema: z.ZodObject<{
     initial: z.ZodString;
     states: z.ZodRecord<z.ZodString, z.ZodObject<{
         lifecycle: z.ZodEnum<{
-            proposed: "proposed";
-            executing: "executing";
+            unknown: "unknown";
             succeeded: "succeeded";
             failed: "failed";
-            denied: "denied";
             cancelled: "cancelled";
-            unknown: "unknown";
             preparing: "preparing";
+            proposed: "proposed";
             waiting: "waiting";
+            executing: "executing";
             observing: "observing";
             reconciling: "reconciling";
+            denied: "denied";
             expired: "expired";
         }>;
         final: z.ZodDefault<z.ZodBoolean>;
@@ -228,16 +228,16 @@ declare const DurableActionDefinitionObjectSchema: z.ZodObject<{
             targetSchema: z.ZodOptional<z.ZodUnknown>;
             defaultWritePolicy: z.ZodOptional<z.ZodEnum<{
                 error: "error";
+                replace: "replace";
                 first: "first";
                 last: "last";
-                replace: "replace";
                 deepMerge: "deepMerge";
                 append: "append";
                 keyed: "keyed";
             }>>;
             targetCoverage: z.ZodOptional<z.ZodEnum<{
-                partial: "partial";
                 required: "required";
+                partial: "partial";
                 all: "all";
             }>>;
             rules: z.ZodArray<z.ZodObject<{
@@ -250,26 +250,26 @@ declare const DurableActionDefinitionObjectSchema: z.ZodObject<{
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 destinationType: z.ZodOptional<z.ZodEnum<{
                     string: "string";
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 writePolicy: z.ZodOptional<z.ZodEnum<{
                     error: "error";
+                    replace: "replace";
                     first: "first";
                     last: "last";
-                    replace: "replace";
                     deepMerge: "deepMerge";
                     append: "append";
                     keyed: "keyed";
@@ -294,16 +294,16 @@ declare const DurableActionDefinitionObjectSchema: z.ZodObject<{
             targetSchema: z.ZodOptional<z.ZodUnknown>;
             defaultWritePolicy: z.ZodOptional<z.ZodEnum<{
                 error: "error";
+                replace: "replace";
                 first: "first";
                 last: "last";
-                replace: "replace";
                 deepMerge: "deepMerge";
                 append: "append";
                 keyed: "keyed";
             }>>;
             targetCoverage: z.ZodOptional<z.ZodEnum<{
-                partial: "partial";
                 required: "required";
+                partial: "partial";
                 all: "all";
             }>>;
             rules: z.ZodArray<z.ZodObject<{
@@ -316,26 +316,26 @@ declare const DurableActionDefinitionObjectSchema: z.ZodObject<{
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 destinationType: z.ZodOptional<z.ZodEnum<{
                     string: "string";
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 writePolicy: z.ZodOptional<z.ZodEnum<{
                     error: "error";
+                    replace: "replace";
                     first: "first";
                     last: "last";
-                    replace: "replace";
                     deepMerge: "deepMerge";
                     append: "append";
                     keyed: "keyed";
@@ -371,16 +371,16 @@ declare const DurableActionDefinitionObjectSchema: z.ZodObject<{
             targetSchema: z.ZodOptional<z.ZodUnknown>;
             defaultWritePolicy: z.ZodOptional<z.ZodEnum<{
                 error: "error";
+                replace: "replace";
                 first: "first";
                 last: "last";
-                replace: "replace";
                 deepMerge: "deepMerge";
                 append: "append";
                 keyed: "keyed";
             }>>;
             targetCoverage: z.ZodOptional<z.ZodEnum<{
-                partial: "partial";
                 required: "required";
+                partial: "partial";
                 all: "all";
             }>>;
             rules: z.ZodArray<z.ZodObject<{
@@ -393,26 +393,26 @@ declare const DurableActionDefinitionObjectSchema: z.ZodObject<{
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 destinationType: z.ZodOptional<z.ZodEnum<{
                     string: "string";
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 writePolicy: z.ZodOptional<z.ZodEnum<{
                     error: "error";
+                    replace: "replace";
                     first: "first";
                     last: "last";
-                    replace: "replace";
                     deepMerge: "deepMerge";
                     append: "append";
                     keyed: "keyed";
@@ -498,17 +498,17 @@ export declare const DurableActionDefinitionSchema: z.ZodObject<{
     initial: z.ZodString;
     states: z.ZodRecord<z.ZodString, z.ZodObject<{
         lifecycle: z.ZodEnum<{
-            proposed: "proposed";
-            executing: "executing";
+            unknown: "unknown";
             succeeded: "succeeded";
             failed: "failed";
-            denied: "denied";
             cancelled: "cancelled";
-            unknown: "unknown";
             preparing: "preparing";
+            proposed: "proposed";
             waiting: "waiting";
+            executing: "executing";
             observing: "observing";
             reconciling: "reconciling";
+            denied: "denied";
             expired: "expired";
         }>;
         final: z.ZodDefault<z.ZodBoolean>;
@@ -546,16 +546,16 @@ export declare const DurableActionDefinitionSchema: z.ZodObject<{
             targetSchema: z.ZodOptional<z.ZodUnknown>;
             defaultWritePolicy: z.ZodOptional<z.ZodEnum<{
                 error: "error";
+                replace: "replace";
                 first: "first";
                 last: "last";
-                replace: "replace";
                 deepMerge: "deepMerge";
                 append: "append";
                 keyed: "keyed";
             }>>;
             targetCoverage: z.ZodOptional<z.ZodEnum<{
-                partial: "partial";
                 required: "required";
+                partial: "partial";
                 all: "all";
             }>>;
             rules: z.ZodArray<z.ZodObject<{
@@ -568,26 +568,26 @@ export declare const DurableActionDefinitionSchema: z.ZodObject<{
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 destinationType: z.ZodOptional<z.ZodEnum<{
                     string: "string";
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 writePolicy: z.ZodOptional<z.ZodEnum<{
                     error: "error";
+                    replace: "replace";
                     first: "first";
                     last: "last";
-                    replace: "replace";
                     deepMerge: "deepMerge";
                     append: "append";
                     keyed: "keyed";
@@ -612,16 +612,16 @@ export declare const DurableActionDefinitionSchema: z.ZodObject<{
             targetSchema: z.ZodOptional<z.ZodUnknown>;
             defaultWritePolicy: z.ZodOptional<z.ZodEnum<{
                 error: "error";
+                replace: "replace";
                 first: "first";
                 last: "last";
-                replace: "replace";
                 deepMerge: "deepMerge";
                 append: "append";
                 keyed: "keyed";
             }>>;
             targetCoverage: z.ZodOptional<z.ZodEnum<{
-                partial: "partial";
                 required: "required";
+                partial: "partial";
                 all: "all";
             }>>;
             rules: z.ZodArray<z.ZodObject<{
@@ -634,26 +634,26 @@ export declare const DurableActionDefinitionSchema: z.ZodObject<{
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 destinationType: z.ZodOptional<z.ZodEnum<{
                     string: "string";
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 writePolicy: z.ZodOptional<z.ZodEnum<{
                     error: "error";
+                    replace: "replace";
                     first: "first";
                     last: "last";
-                    replace: "replace";
                     deepMerge: "deepMerge";
                     append: "append";
                     keyed: "keyed";
@@ -689,16 +689,16 @@ export declare const DurableActionDefinitionSchema: z.ZodObject<{
             targetSchema: z.ZodOptional<z.ZodUnknown>;
             defaultWritePolicy: z.ZodOptional<z.ZodEnum<{
                 error: "error";
+                replace: "replace";
                 first: "first";
                 last: "last";
-                replace: "replace";
                 deepMerge: "deepMerge";
                 append: "append";
                 keyed: "keyed";
             }>>;
             targetCoverage: z.ZodOptional<z.ZodEnum<{
-                partial: "partial";
                 required: "required";
+                partial: "partial";
                 all: "all";
             }>>;
             rules: z.ZodArray<z.ZodObject<{
@@ -711,26 +711,26 @@ export declare const DurableActionDefinitionSchema: z.ZodObject<{
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 destinationType: z.ZodOptional<z.ZodEnum<{
                     string: "string";
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 writePolicy: z.ZodOptional<z.ZodEnum<{
                     error: "error";
+                    replace: "replace";
                     first: "first";
                     last: "last";
-                    replace: "replace";
                     deepMerge: "deepMerge";
                     append: "append";
                     keyed: "keyed";
@@ -815,17 +815,17 @@ export declare const DurableActionDefinitionsSchema: z.ZodRecord<z.ZodString, z.
     initial: z.ZodString;
     states: z.ZodRecord<z.ZodString, z.ZodObject<{
         lifecycle: z.ZodEnum<{
-            proposed: "proposed";
-            executing: "executing";
+            unknown: "unknown";
             succeeded: "succeeded";
             failed: "failed";
-            denied: "denied";
             cancelled: "cancelled";
-            unknown: "unknown";
             preparing: "preparing";
+            proposed: "proposed";
             waiting: "waiting";
+            executing: "executing";
             observing: "observing";
             reconciling: "reconciling";
+            denied: "denied";
             expired: "expired";
         }>;
         final: z.ZodDefault<z.ZodBoolean>;
@@ -863,16 +863,16 @@ export declare const DurableActionDefinitionsSchema: z.ZodRecord<z.ZodString, z.
             targetSchema: z.ZodOptional<z.ZodUnknown>;
             defaultWritePolicy: z.ZodOptional<z.ZodEnum<{
                 error: "error";
+                replace: "replace";
                 first: "first";
                 last: "last";
-                replace: "replace";
                 deepMerge: "deepMerge";
                 append: "append";
                 keyed: "keyed";
             }>>;
             targetCoverage: z.ZodOptional<z.ZodEnum<{
-                partial: "partial";
                 required: "required";
+                partial: "partial";
                 all: "all";
             }>>;
             rules: z.ZodArray<z.ZodObject<{
@@ -885,26 +885,26 @@ export declare const DurableActionDefinitionsSchema: z.ZodRecord<z.ZodString, z.
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 destinationType: z.ZodOptional<z.ZodEnum<{
                     string: "string";
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 writePolicy: z.ZodOptional<z.ZodEnum<{
                     error: "error";
+                    replace: "replace";
                     first: "first";
                     last: "last";
-                    replace: "replace";
                     deepMerge: "deepMerge";
                     append: "append";
                     keyed: "keyed";
@@ -929,16 +929,16 @@ export declare const DurableActionDefinitionsSchema: z.ZodRecord<z.ZodString, z.
             targetSchema: z.ZodOptional<z.ZodUnknown>;
             defaultWritePolicy: z.ZodOptional<z.ZodEnum<{
                 error: "error";
+                replace: "replace";
                 first: "first";
                 last: "last";
-                replace: "replace";
                 deepMerge: "deepMerge";
                 append: "append";
                 keyed: "keyed";
             }>>;
             targetCoverage: z.ZodOptional<z.ZodEnum<{
-                partial: "partial";
                 required: "required";
+                partial: "partial";
                 all: "all";
             }>>;
             rules: z.ZodArray<z.ZodObject<{
@@ -951,26 +951,26 @@ export declare const DurableActionDefinitionsSchema: z.ZodRecord<z.ZodString, z.
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 destinationType: z.ZodOptional<z.ZodEnum<{
                     string: "string";
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 writePolicy: z.ZodOptional<z.ZodEnum<{
                     error: "error";
+                    replace: "replace";
                     first: "first";
                     last: "last";
-                    replace: "replace";
                     deepMerge: "deepMerge";
                     append: "append";
                     keyed: "keyed";
@@ -1006,16 +1006,16 @@ export declare const DurableActionDefinitionsSchema: z.ZodRecord<z.ZodString, z.
             targetSchema: z.ZodOptional<z.ZodUnknown>;
             defaultWritePolicy: z.ZodOptional<z.ZodEnum<{
                 error: "error";
+                replace: "replace";
                 first: "first";
                 last: "last";
-                replace: "replace";
                 deepMerge: "deepMerge";
                 append: "append";
                 keyed: "keyed";
             }>>;
             targetCoverage: z.ZodOptional<z.ZodEnum<{
-                partial: "partial";
                 required: "required";
+                partial: "partial";
                 all: "all";
             }>>;
             rules: z.ZodArray<z.ZodObject<{
@@ -1028,26 +1028,26 @@ export declare const DurableActionDefinitionsSchema: z.ZodRecord<z.ZodString, z.
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 destinationType: z.ZodOptional<z.ZodEnum<{
                     string: "string";
                     number: "number";
                     boolean: "boolean";
                     object: "object";
-                    integer: "integer";
-                    array: "array";
                     null: "null";
                     unknown: "unknown";
+                    array: "array";
+                    integer: "integer";
                 }>>;
                 writePolicy: z.ZodOptional<z.ZodEnum<{
                     error: "error";
+                    replace: "replace";
                     first: "first";
                     last: "last";
-                    replace: "replace";
                     deepMerge: "deepMerge";
                     append: "append";
                     keyed: "keyed";

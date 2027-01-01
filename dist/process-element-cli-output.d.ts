@@ -44,6 +44,7 @@ export type ProcessElementActionCliWire = OperationAttestations & {
     categoryKey?: string;
     sampleEmit?: unknown;
     returns?: string;
+    errorDetails?: import('./action-error-details').ActionErrorDetails;
     slots?: ISlotDefinition;
     runtime?: SlotControlRuntimeDefinition;
     /** Author-controlled published-source disclosure; omitted inherits visible. */

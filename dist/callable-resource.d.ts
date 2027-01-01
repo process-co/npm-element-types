@@ -87,16 +87,16 @@ export declare const ObjectProjectionDocumentSchema: z.ZodObject<{
     targetSchema: z.ZodOptional<z.ZodUnknown>;
     defaultWritePolicy: z.ZodOptional<z.ZodEnum<{
         error: "error";
+        replace: "replace";
         first: "first";
         last: "last";
-        replace: "replace";
         deepMerge: "deepMerge";
         append: "append";
         keyed: "keyed";
     }>>;
     targetCoverage: z.ZodOptional<z.ZodEnum<{
-        partial: "partial";
         required: "required";
+        partial: "partial";
         all: "all";
     }>>;
     rules: z.ZodArray<z.ZodObject<{
@@ -109,26 +109,26 @@ export declare const ObjectProjectionDocumentSchema: z.ZodObject<{
             number: "number";
             boolean: "boolean";
             object: "object";
-            integer: "integer";
-            array: "array";
             null: "null";
             unknown: "unknown";
+            array: "array";
+            integer: "integer";
         }>>;
         destinationType: z.ZodOptional<z.ZodEnum<{
             string: "string";
             number: "number";
             boolean: "boolean";
             object: "object";
-            integer: "integer";
-            array: "array";
             null: "null";
             unknown: "unknown";
+            array: "array";
+            integer: "integer";
         }>>;
         writePolicy: z.ZodOptional<z.ZodEnum<{
             error: "error";
+            replace: "replace";
             first: "first";
             last: "last";
-            replace: "replace";
             deepMerge: "deepMerge";
             append: "append";
             keyed: "keyed";

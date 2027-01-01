@@ -17,9 +17,9 @@ export declare const CompiledInterfaceMappingDescriptorSchema: z.ZodObject<{
         probabilistic: "probabilistic";
     }>;
     status: z.ZodEnum<{
+        deprecated: "deprecated";
         draft: "draft";
         published: "published";
-        deprecated: "deprecated";
     }>;
     contentDigest: z.ZodString;
 }, z.core.$strict>;
@@ -119,9 +119,9 @@ export declare const CompiledDeclarativeMappingProgramSchema: z.ZodObject<{
             probabilistic: "probabilistic";
         }>;
         status: z.ZodEnum<{
+            deprecated: "deprecated";
             draft: "draft";
             published: "published";
-            deprecated: "deprecated";
         }>;
         contentDigest: z.ZodString;
     }, z.core.$strict>;
@@ -195,9 +195,9 @@ export declare const CompiledInterfaceMappingArtifactSchema: z.ZodObject<{
             probabilistic: "probabilistic";
         }>;
         status: z.ZodEnum<{
+            deprecated: "deprecated";
             draft: "draft";
             published: "published";
-            deprecated: "deprecated";
         }>;
         contentDigest: z.ZodString;
     }, z.core.$strict>;
@@ -223,9 +223,9 @@ export declare const CompiledInterfaceMappingArtifactSchema: z.ZodObject<{
                     probabilistic: "probabilistic";
                 }>;
                 status: z.ZodEnum<{
+                    deprecated: "deprecated";
                     draft: "draft";
                     published: "published";
-                    deprecated: "deprecated";
                 }>;
                 contentDigest: z.ZodString;
             }, z.core.$strict>;
